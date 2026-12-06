@@ -8,7 +8,7 @@ class Genero(models.Model):
     def __str__(self):
      return self.nome
 
-class Livros(models.Model):
+class Livro(models.Model):
 
     STATUS_CHOICES = [
        ('quero_ler', 'Quero ler'),
@@ -16,11 +16,11 @@ class Livros(models.Model):
        ('ja_li', 'Já li'),
 
     ]
-    titulo = models.Charfield(max_length=100)
+    titulo = models.CharField(max_length=100)
     #'protect' se algum gênero for excluído impede a exclusão dos registros relacionados a ele
     genero = models.ForeignKey(Genero, on_delete=models.PROTECT)
-    autor = models.Charfield(max_length=100)
-    paginas = models.Integerfield()
+    autor = models.CharField(max_length=100)
+    paginas = models.IntegerField()
     status = models.CharField(max_length=20, choices=STATUS_CHOICES)
 
     def __str__(self):
