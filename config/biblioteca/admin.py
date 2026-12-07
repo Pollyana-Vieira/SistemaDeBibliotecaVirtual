@@ -1,4 +1,4 @@
 from django.contrib import admin
-from 
+from models import Genero, Livro
 
 # Register your models here.
