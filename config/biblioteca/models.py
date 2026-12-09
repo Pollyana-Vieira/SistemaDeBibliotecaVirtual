@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 
 # Create your models here.
 #Armazena os gêneros literários
@@ -13,7 +14,7 @@ class Livro(models.Model):
     STATUS_CHOICES = [
        ('quero_ler', 'Quero ler'),
        ('lendo', 'Lendo'),
-       ('ja_li', 'Já li'),
+       ('ja_li', 'Concluído'),
 
     ]
     titulo = models.CharField(max_length=100)
@@ -23,6 +24,18 @@ class Livro(models.Model):
     autor = models.CharField(max_length=100)
     paginas = models.IntegerField()
     status = models.CharField(max_length=20, choices=STATUS_CHOICES)
+    data_inicio = models.DateField(null=True, blank=True) #'blank' permite que o formulário deixe o campo sem preenchimento
+    data_termino = models.DateField(null=True, blank=True)
+
+    def save(self, *args, **kwargs):
+        if self.status == 'lendo' and not self.data_inicio:
+            self.data_inicio = timezone.localDate()
+
+    
+        if self.status == 'ja_li' and not self.data_termino:
+            self.data_termino = timezone.now()
+
+            super().save(*args, **kwargs)       
 
     def __str__(self):
      return self.titulo
