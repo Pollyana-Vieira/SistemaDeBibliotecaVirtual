@@ -29,11 +29,11 @@ class Livro(models.Model):
 
     def save(self, *args, **kwargs):
         if self.status == 'lendo' and not self.data_inicio:
-            self.data_inicio = timezone.localDate()
+            self.data_inicio = timezone.localdate()
 
     
         if self.status == 'ja_li' and not self.data_termino:
-            self.data_termino = timezone.now()
+            self.data_termino = timezone.localdate()
 
             super().save(*args, **kwargs)       
 
