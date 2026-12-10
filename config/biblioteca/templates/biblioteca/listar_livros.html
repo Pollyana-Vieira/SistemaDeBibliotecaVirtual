@@ -1,0 +1,27 @@
+<!-- tarefas/templates/lista_tarefas.html -->
+{% extends 'base.html' %}
+
+{% block title %}Meus Livros{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h2 class="h5 mb-0">Lista de Livros</h2>
+        <span class="badge bg-primary">{{ livro|length }} total</span>
+    </div>
+    <ul class="list-group list-group-flush">
+        {% for livro in livro %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span class="{% if tarefa.concluida %}text-decoration-line-through text-muted{% endif %}">
+                    {{ livro.titulo }}
+                </span>
+                <span class="badge {% if tarefa.concluida %}bg-success{% else %}bg-warning text-dark{% endif %}">
+                    {% if livro.concluido %}Concluído{% else %}Lendo{% endif %}
+                </span>
+            </li>
+        {% empty %}
+            <li class="list-group-item text-center text-muted">Nenhuma livro cadastrado.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
