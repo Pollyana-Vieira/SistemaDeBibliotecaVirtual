@@ -1,5 +1,5 @@
-<!-- tarefas/templates/lista_tarefas.html -->
-{% extends 'base.html' %}
+
+{% extends 'biblioteca/base.html' %}
 
 {% block title %}Meus Livros{% endblock %}
 
@@ -7,20 +7,31 @@
 <div class="card shadow-sm">
     <div class="card-header bg-white d-flex justify-content-between align-items-center">
         <h2 class="h5 mb-0">Lista de Livros</h2>
-        <span class="badge bg-primary">{{ livro|length }} total</span>
+        <span class="badge bg-primary">{{ livros|length }} total</span>
     </div>
+
     <ul class="list-group list-group-flush">
-        {% for livro in livro %}
+        {% for livro in livros %}
             <li class="list-group-item d-flex justify-content-between align-items-center">
-                <span class="{% if tarefa.concluida %}text-decoration-line-through text-muted{% endif %}">
+                <span>
                     {{ livro.titulo }}
                 </span>
-                <span class="badge {% if tarefa.concluida %}bg-success{% else %}bg-warning text-dark{% endif %}">
-                    {% if livro.concluido %}Concluído{% else %}Lendo{% endif %}
+
+                <span class="badge
+                    {% if livro.status == 'ja_li' %}
+                        bg-success
+                    {% elif livro.status == 'lendo' %}
+                        bg-warning text-dark
+                    {% else %}
+                        bg-secondary
+                    {% endif %}">
+                    {{ livro.get_status_display }}
                 </span>
             </li>
         {% empty %}
-            <li class="list-group-item text-center text-muted">Nenhuma livro cadastrado.</li>
+            <li class="list-group-item text-center text-muted">
+                Nenhum livro cadastrado.
+            </li>
         {% endfor %}
     </ul>
 </div>
