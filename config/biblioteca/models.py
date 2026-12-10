@@ -28,9 +28,9 @@ class Livro(models.Model):
     data_termino = models.DateField(null=True, blank=True)
 
     def save(self, *args, **kwargs):
-        if self.status == 'lendo' and not self.data_inicio:
-            self.data_inicio = timezone.localdate()
-
+        if self.status == 'lendo' and not self.data_inicio:   #'and' duas condições que tem que ser atendidas: 'lendo' e 'data_inicio'
+            self.data_inicio = timezone.localdate()           #'not' é que se o campo de data estiver vazio (no python é igual a false) 
+                                                              #o not inverte essa condição para verdadeiro.
     
         if self.status == 'ja_li' and not self.data_termino:
             self.data_termino = timezone.localdate()
