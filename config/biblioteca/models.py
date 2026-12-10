@@ -35,7 +35,7 @@ class Livro(models.Model):
         if self.status == 'ja_li' and not self.data_termino:
             self.data_termino = timezone.localdate()
 
-            super().save(*args, **kwargs)       
+        super().save(*args, **kwargs)       
 
     def __str__(self):
      return self.titulo
