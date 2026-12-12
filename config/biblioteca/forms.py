@@ -1,10 +1,11 @@
 from django import forms
+from .models import Livro
 
-class FormulárioDeCadastro(forms.Form):
-    nome = forms.CharField(max_length=100)
-    autor = forms.CharField(max_length=50)
-    genero = forms.CharField(max_length=50)
-    paginas = forms.IntegerField()
-    status = forms.CharField(max_length=20, choices = STATUS_CHOICES)
+class LivroForm(forms.ModelForm): #'ModelForm' cria um formulária baseado em um model existente
+    class Meta: #classe interna da classe de models
+        model = Livro #Está informando qual model existente será utilizado
+        fields = ('titulo', 'autor', 'genero', 'paginas', 'status') #Está definindo os campos que 
+                                                                    #aparecerão no formulário
+    
 
     

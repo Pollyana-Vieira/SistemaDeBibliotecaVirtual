@@ -6,7 +6,10 @@
   <title>My Library</title>
 </head>
 <body>
-    
-  
+    <form action="{url 'processa_formulario'}" method="POST">{% csrf_token %}
+      <table>
+       {{form.as_table}}
+      </table>
+    </form>
 </body>
 </html>
