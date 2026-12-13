@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect 
 from .models import Livro
 from .forms import LivroForm
+from django.shortcuts import get_object_or_404
 
 
 # Create your views here.
@@ -23,3 +24,18 @@ def cadastrar_livros(request):
             form = LivroForm()
 
      return render(request, "biblioteca/cadastrar_livro.html", {'form': form}) 
+
+def editar_livro(request, id):
+
+    livro = get_object_or_404(Livro, id=id)
+
+    if request.method == 'POST':
+         form = LivroForm(request.POST, instance=livro)
+
+         if form.is_valid():
+             form.save()
+             return redirect('listar_livros')
+    else:
+        form = LivroForm(instance=livro)     
+
+    return render(request, "biblioteca/editar_livro.html", {'form': form})
