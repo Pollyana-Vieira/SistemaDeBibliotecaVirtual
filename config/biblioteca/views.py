@@ -42,4 +42,13 @@ def editar_livro(request, id):
         form = LivroForm(instance=livro)     
 
     return render(request, "biblioteca/editar_livro.html", {'form': form}) 
-       
+
+def excluir_livro(request, id):
+    livro = get_object_or_404(Livro, id=id)
+
+    if request.method == 'POST':
+        livro.delete()
+        messages.success(request, "Livro excluído com sucesso!") 
+        return redirect('listar_livros')
+
+    return render(request, "biblioteca/excluir_livro.html", {'livro': livro})       

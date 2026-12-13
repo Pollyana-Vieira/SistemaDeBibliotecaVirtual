@@ -1,0 +1,22 @@
+{% extends 'biblioteca/base.html' %}
+
+{% block title %}Excluir Livro{% endblock %} #altera o título da página
+
+{% block content %} 
+
+    <h2>Excluir Livro</h2>
+    <p>
+        Tem certeza de que deseja excluir o livro <strong>{{ livro.titulo }}</strong>?
+    </p>
+
+    <form method="POST"> {% csrf_token %}
+
+        <table> 
+            {{ form.as_table }}
+        </table>
+
+        <button type="submit">Confirmar exclusão</button>
+        <a href="{% url 'listar_livros' %}">Cancelar</a>
+    </form>
+
+{% endblock %}
