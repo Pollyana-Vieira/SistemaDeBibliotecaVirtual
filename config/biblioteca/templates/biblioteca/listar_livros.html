@@ -1,4 +1,3 @@
-
 {% extends 'biblioteca/base.html' %}
 
 {% block title %}Meus Livros{% endblock %}
@@ -16,6 +15,9 @@
                 <span>
                     {{ livro.titulo }}
                 </span>
+                <a href="{% url 'editar_livro' livro.id %}" class="btn btn-sm btn-outline-primary">
+                    Editar
+                </a>
 
                 <span class="badge
                     {% if livro.status == 'ja_li' %}

@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from .models import Livro
 from .forms import LivroForm
 from django.shortcuts import get_object_or_404
+from django.contrib import messages 
 
 
 # Create your views here.
@@ -19,6 +20,7 @@ def cadastrar_livros(request):
         
         if form.is_valid(): #aqui verifica se os dados atende as regras de LivroForm
             form.save() #se os dados forem válidos, ele salva no banco de dados
+            messages.success(request, "Livro cadastrado com sucesso!")
             return redirect('listar_livros')# vai levar para a página que tem a lista de livros
      else:
             form = LivroForm()
@@ -34,8 +36,10 @@ def editar_livro(request, id):
 
          if form.is_valid():
              form.save()
+             messages.success(request, "Livro editado com sucesso!") #mensagem que vai aparecer quando o livro for editado
              return redirect('listar_livros')
     else:
         form = LivroForm(instance=livro)     
 
-    return render(request, "biblioteca/editar_livro.html", {'form': form})
+    return render(request, "biblioteca/editar_livro.html", {'form': form}) 
+       
