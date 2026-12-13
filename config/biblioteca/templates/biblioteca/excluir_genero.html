@@ -1,0 +1,22 @@
+
+{% extends 'biblioteca/base.html' %}
+
+{% block title %}Excluir Gênero{% endblock %}
+
+{% block content %}
+
+    <h2>Excluir Gênero</h2>
+
+    <p>
+        Tem certeza de que deseja excluir o gênero <strong>{{ genero.nome }}</strong>?
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit">Confirmar exclusão</button>
+
+        <a href="{% url 'listar_generos' %}">Cancelar</a>
+    </form>
+
+{% endblock %}
