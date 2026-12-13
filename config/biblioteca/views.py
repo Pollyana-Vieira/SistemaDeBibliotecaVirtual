@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect 
-from .models import Livro
-from .forms import LivroForm
+from .models import Livro, Genero
+from .forms import LivroForm, GeneroForm
 from django.shortcuts import get_object_or_404
 from django.contrib import messages 
 
@@ -52,3 +52,46 @@ def excluir_livro(request, id):
         return redirect('listar_livros')
 
     return render(request, "biblioteca/excluir_livro.html", {'livro': livro})       
+
+def listar_generos(request):
+    generos = Genero.objects.all()
+
+    return render(request, "biblioteca/listar_generos.html", {"generos": generos})
+
+def cadastrar_genero(request):
+    if request.method == 'POST':
+        form = GeneroForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Gênero cadastrado com sucesso!")
+            return redirect('listar_generos')
+    else:
+        form = GeneroForm()
+
+    return render(request, "biblioteca/cadastrar_genero.html", {'form': form})
+
+def editar_genero(request, id):
+    genero = get_object_or_404(Genero, id=id)
+
+    if request.method == 'POST':
+        form = GeneroForm(request.POST, instance=genero)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Gênero editado com sucesso!")
+            return redirect('listar_generos')
+    else:
+        form = GeneroForm(instance=genero)
+
+    return render(request, "biblioteca/editar_genero.html", {'form': form})
+
+def excluir_genero(request, id):
+    genero = get_object_or_404(Genero, id=id)
+
+    if request.method == 'POST':
+        genero.delete()
+        messages.success(request, "Gênero excluído com sucesso!")
+        return redirect('listar_generos')
+
+    return render(request, "biblioteca/excluir_genero.html", {'genero': genero})
