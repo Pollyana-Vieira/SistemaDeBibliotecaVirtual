@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect 
 from .models import Livro
 from .forms import LivroForm
 
@@ -13,7 +13,13 @@ def listar_livros(request):
    return render(request, "biblioteca/listar_livros.html", {"livros": livros})
 
 def cadastrar_livros(request):
-     if request.method == 'POST':
-        form = LivroForm()
+     if request.method == 'POST': #pega os dados do formulário
+        form = LivroForm(request.POST) #pega esses dados e coloca dentro do formulário do django
+        
+        if form.is_valid(): #aqui verifica se os dados atende as regras de LivroForm
+            form.save() #se os dados forem válidos, ele salva no banco de dados
+            return redirect('listar_livros')# vai levar para a página que tem a lista de livros
+        else:
+            form = LivroForm()
 
      return render(request, "biblioteca/cadastrar_livros.html", {'form': form})

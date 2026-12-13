@@ -1,15 +1,19 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Library</title>
-</head>
-<body>
-    <form action="{url 'processa_formulario'}" method="POST">{% csrf_token %}
-      <table>
-       {{form.as_table}}
-      </table>
+{% extends 'biblioteca/base.html' %}
+
+{% block title %}Cadastrar Livro{% endblock %} #altera o título da página
+
+{% block content %} #coloca o formulário dentro do conteúdo principal do layout
+
+    <h2>Cadastrar Livro</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <table> #vai aparesenatr os campo do formulário em formato de tabelas
+            {{ form.as_table }}
+        </table>
+
+        <button type="submit">Cadastrar</button>
     </form>
-</body>
-</html>
+
+{% endblock %}
