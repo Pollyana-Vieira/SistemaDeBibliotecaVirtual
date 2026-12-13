@@ -1,0 +1,16 @@
+{% extends 'biblioteca/base.html' %}
+
+{% block title %}Editar Gênero{% endblock %} 
+
+{% block content %}
+    <h2>Editar Gênero</h2>
+       <form method="POST"> {% csrf_token %}
+
+         <table> 
+            {{ form.as_table }}
+        </table>
+
+        <button type="submit">Editar Gênero</button>
+
+       </form>
+{% endblock %}    
