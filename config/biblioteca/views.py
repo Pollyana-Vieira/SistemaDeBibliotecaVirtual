@@ -3,6 +3,7 @@ from .models import Livro, Genero
 from .forms import LivroForm, GeneroForm
 from django.shortcuts import get_object_or_404
 from django.contrib import messages 
+from django.db.models.deletion import ProtectedError
 
 
 # Create your views here.
@@ -90,8 +91,16 @@ def excluir_genero(request, id):
     genero = get_object_or_404(Genero, id=id)
 
     if request.method == 'POST':
-        genero.delete()
-        messages.success(request, "Gênero excluído com sucesso!")
+        try:
+            genero.delete()
+            messages.success(request, "Gênero excluído com sucesso!")
+
+        except ProtectedError:
+            messages.error(
+                request,
+                "Não é possível excluir este gênero, pois existem livros associados a ele."
+            )
+
         return redirect('listar_generos')
 
     return render(request, "biblioteca/excluir_genero.html", {'genero': genero})
