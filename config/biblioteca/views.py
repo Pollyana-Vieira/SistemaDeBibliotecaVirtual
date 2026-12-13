@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from .models import Livro
 from .forms import LivroForm
 
 
@@ -11,10 +12,8 @@ def listar_livros(request):
    # Envia os dados encontrados para um template HTML que é chamado listar_livros.html
    return render(request, "biblioteca/listar_livros.html", {"livros": livros})
 
-def processa_formulario(request):
-    return HttpResponse(TESTE)    
-
 def cadastrar_livros(request):
-    form = FormularioDeCadastro()
+     if request.method == 'POST':
+        form = LivroForm()
 
-    return render(request, "biblioteca/cadastrar_livros.html", {'form': form})
+     return render(request, "biblioteca/cadastrar_livros.html", {'form': form})
