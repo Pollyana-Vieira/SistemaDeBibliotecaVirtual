@@ -2,14 +2,14 @@
 
 {% block title %}Cadastrar Livro{% endblock %} #altera o título da página
 
-{% block content %} #coloca o formulário dentro do conteúdo principal do layout
+{% block content %} <!-- coloca o formulário dentro do conteúdo principal do layout -->
 
     <h2>Cadastrar Livro</h2>
 
     <form method="POST">
         {% csrf_token %}
 
-        <table> #vai aparesenatr os campo do formulário em formato de tabelas
+        <table> <!-- vai aparesenatr os campo do formulário em formato de tabelas -->
             {{ form.as_table }}
         </table>
 

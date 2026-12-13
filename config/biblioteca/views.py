@@ -19,7 +19,7 @@ def cadastrar_livros(request):
         if form.is_valid(): #aqui verifica se os dados atende as regras de LivroForm
             form.save() #se os dados forem válidos, ele salva no banco de dados
             return redirect('listar_livros')# vai levar para a página que tem a lista de livros
-        else:
+     else:
             form = LivroForm()
 
-     return render(request, "biblioteca/cadastrar_livros.html", {'form': form})
+     return render(request, "biblioteca/cadastrar_livro.html", {'form': form}) 
