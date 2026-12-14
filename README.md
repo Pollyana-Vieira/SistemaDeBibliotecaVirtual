@@ -58,13 +58,13 @@ O desenvolvimento do projeto foi realizado como atividade acadêmica do curso T�
 O projeto possui  três testes automatizados:
 
 **GeneroModelTest**
-- Nesse teste verifica se é possível um gênero e se o método __str__() irá retornar o seu nome corretamente;
+- Verifica se é possível um gênero e se o método __str__() irá retornar o seu nome corretamente;
 
 **LivroModelTest**
--Verifica se é possível criar um livro, se o título dele está correto e se ele está relacionado ao gênero certo;
+- Verifica se é possível criar um livro, se o título dele está correto e se ele está relacionado ao gênero certo;
 
 **ListarLivrosViewTest**
-- verifica se página de listagem abre corretamente e se usa o HTML esperado;
+- Verifica se página de listagem abre corretamente e se usa o HTML esperado;
 
 # COMO EXECUTAR O PROJETO
 
