@@ -4,6 +4,15 @@
 
 {% block content %}
 <div class="card shadow-sm">
+    <div class="mb-3 d-flex gap-2">
+        <a href="{% url 'cadastrar_livros' %}" class="btn btn-custom">
+          Cadastrar livro
+        </a>
+
+        <a href="{% url 'listar_generos' %}" class="btn btn-outline-secondary"> 
+          Gerenciar gêneros
+        </a>
+    </div> 
     <div class="card-header bg-white d-flex justify-content-between align-items-center">
         <h2 class="h5 mb-0">Lista de Livros</h2>
         <span class="badge bg-primary">{{ livros|length }} total</span>
