@@ -23,48 +23,10 @@ O desenvolvimento do projeto foi realizado como atividade acadêmica do curso T�
 - **Editar livros**
 - **Excluir livros**
 - **Relacionar cada livro a seu respectivo gênero**
-- **Definir status de leitura**
+- **Definir status de leitura como 'Quero ler', 'Lendo' e 'Concluído'**
+- **Registrar automaticamente a data de início da leitura quando o status escolhido for 'Lendo'**
+-**Registrar automaticamente a data de termino do livro quando o status escolhido for 'Concluído'**
 
-### STATUS DE LEITURA
-
-**O usuário pode definir um status de leitura para cada um de seus livros**
-
-- **Quero ler:** livros que o usuário pretender ler
-- **Lendo**: livros com a leitura em andamento 
-- **Concluído**: livros finalizados
-
-## TECNOLOGIAS UTILIZADAS
-
-- **Python:** linguagem de programação.
-- **Django:** framework utilizado no desenvolvimento do sistema.
-- **HTML:** estruturação das páginas.
-- **CSS:** estilização das páginas.
-- **Bootstrap 5:** criação de uma interface responsiva.
-- **SQLite:** banco de dados.
-- **Git e GitHub:** controle de versão e armazenamento do código.
-
-
-**Principais arquivos do projeto**
-
-- `models.py`: define os modelos e o banco de dados.
-- `views.py`: controla a lógica de funcionamento das páginas.
-- `forms.py`: define os formulários do projeto.
-- `urls.py`: organiza os endereços das páginas.
-- `tests.py`: contém os testes automatizados.
-- `templates/`: armazena todos os arquivos HTML.
-
-## TESTES AUTOMATIZADOS
-
-O projeto possui  três testes automatizados:
-
-**GeneroModelTest**
-- Verifica se é possível um gênero e se o método __str__() irá retornar o seu nome corretamente;
-
-**LivroModelTest**
-- Verifica se é possível criar um livro, se o título dele está correto e se ele está relacionado ao gênero certo;
-
-**ListarLivrosViewTest**
-- Verifica se página de listagem abre corretamente e se usa o HTML esperado;
 
 # COMO EXECUTAR O PROJETO
 
