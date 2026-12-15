@@ -8,6 +8,16 @@
         <h2 class="h5 mb-0">Lista de Gêneros</h2>
         <span class="badge bg-primary">{{ generos|length }} total</span>
     </div>
+    <div class="p-3 d-flex gap-2 flex-wrap">
+        <a href="{% url 'cadastrar_genero' %}" class="btn btn-custom">
+            Cadastrar gênero
+        </a>
+
+        <a href="{% url 'listar_livros' %}" class="btn btn-outline-secondary">
+            Voltar aos livros
+        </a>
+    </div>
+
 
     <ul class="list-group list-group-flush">
         {% for genero in generos %}
