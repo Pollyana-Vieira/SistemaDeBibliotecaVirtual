@@ -1,25 +1,26 @@
 from django.db import models
 from django.utils import timezone
 
-# Create your models here.
-#Armazena os gêneros literários
+
 class Genero(models.Model):
+    """Classe que representa um gênero literário."""
+
     nome = models.CharField(max_length=100)
 
     def __str__(self):
-     return self.nome
+        return self.nome
+    
 
 class Livro(models.Model):
-    #Controle dos status de leitura
+    """Classe que representa os livros cadastrados.""" 
+    
     STATUS_CHOICES = [
-       ('quero_ler', 'Quero ler'),
-       ('lendo', 'Lendo'),
-       ('ja_li', 'Concluído'),
+        ('quero_ler', 'Quero ler'),
+        ('lendo', 'Lendo'),
+        ('ja_li', 'Concluído'), 
 
     ]
     titulo = models.CharField(max_length=100)
-    #'protect' se algum gênero for excluído impede a exclusão dos registros relacionados a ele
-    #'foreignkey' relaciona o livro com o seu gênero
     genero = models.ForeignKey(Genero, on_delete=models.PROTECT)
     autor = models.CharField(max_length=100)
     paginas = models.IntegerField()
@@ -28,6 +29,8 @@ class Livro(models.Model):
     data_termino = models.DateField(null=True, blank=True)
 
     def save(self, *args, **kwargs):
+        """Registra automaticamente as datas de início e término da leitura."""
+
         if self.status == 'lendo' and not self.data_inicio:   #'and' duas condições que tem que ser atendidas: 'lendo' e 'data_inicio'
             self.data_inicio = timezone.localdate()           #'not' é que se o campo de data estiver vazio (no python é igual a false) 
                                                               #o not inverte essa condição para verdadeiro.
@@ -35,9 +38,9 @@ class Livro(models.Model):
         if self.status == 'ja_li' and not self.data_termino:
             self.data_termino = timezone.localdate()
 
-        super().save(*args, **kwargs)       
+        super().save(*args, **kwargs)
 
     def __str__(self):
-     return self.titulo
+        return self.titulo
 
     

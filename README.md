@@ -6,7 +6,14 @@ O My Library é um projeto de biblioteca virtual que tem como objetivo facilitar
 
 O desenvolvimento do projeto foi realizado como atividade acadêmica do curso Técnico em Desenvolvimento de Sistemas.
 
-## FUNCIONAMENTO
+## 
+
+### MODELS
+
+-**Gênero**: armazena todos os gêneros cadastrados
+-**Livro**:armazenas os livros cadastrados com informações como título, autor, quantidade de páginas e status de leitura
+
+O models *Livro* possui uma relação de ForeingKey com *Gênero*, permitindo então que cada livro seja relacionado ao seu respectivo gênero. 
 
 ### GERENCIAMENTO DE GÊNEROS
 
