@@ -37,4 +37,34 @@ class ListarLivrosViewTest(TestCase): #teste de uma views
         response = self.client.get(reverse('listar_livros'))
 
         self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, 'biblioteca/listar_livros.html') 
+        self.assertTemplateUsed(response, 'biblioteca/listar_livros.html')
+        
+class DataInicioModelTest(TestCase):
+
+    def test_data_inicio_automatica(self):
+        genero = Genero.objects.create(nome="Romance")
+
+        livro = Livro.objects.create(
+            titulo="A hipótese do amor",
+            genero=genero,
+            autor="Ali Hazelwood",
+            paginas=336,
+            status="lendo"
+        )
+
+        self.assertIsNotNone(livro.data_inicio)
+
+class DataTerminoModelTest(TestCase):        
+
+    def test_data_termino_automatica(self):
+        genero = Genero.objects.create(nome="Fantasia")
+
+        livro = Livro.objects.create(
+            titulo="O príncipe cruel",
+            genero=genero,
+            autor="Holly Black",
+            paginas=322,
+            status="ja_li"
+        )
+
+        self.assertIsNotNone(livro.data_termino)

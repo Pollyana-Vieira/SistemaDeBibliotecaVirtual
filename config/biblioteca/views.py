@@ -16,20 +16,20 @@ def listar_livros(request):
 
 
 def cadastrar_livros(request):
-        """Cadastra um novo livro."""
+    """Cadastra um novo livro."""
 
-        if request.method == 'POST': #pega os dados do formulário
-            form = LivroForm(request.POST) #pega esses dados e coloca dentro do formulário do django
+    if request.method == 'POST': #pega os dados do formulário
+        form = LivroForm(request.POST) #pega esses dados e coloca dentro do formulário do django
         
-            if form.is_valid(): #aqui verifica se os dados atende as regras de LivroForm
-              form.save() #se os dados forem válidos, ele salva no banco de dados
-              messages.success(request, "Livro cadastrado com sucesso!")
+        if form.is_valid(): #aqui verifica se os dados atende as regras de LivroForm
+            form.save() #se os dados forem válidos, ele salva no banco de dados
+            messages.success(request, "Livro cadastrado com sucesso!")
 
-              return redirect('listar_livros')# vai levar para a página que tem a lista de livros 
-        else:
+            return redirect('listar_livros')# vai levar para a página que tem a lista de livros 
+    else:
             form = LivroForm()
 
-        return render(request, "biblioteca/cadastrar_livro.html", {'form': form}) 
+    return render(request, "biblioteca/cadastrar_livro.html", {'form': form}) 
 
 
 def editar_livro(request, id):
