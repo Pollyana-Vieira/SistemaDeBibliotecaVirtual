@@ -1,6 +1,6 @@
 {% extends 'biblioteca/base.html' %}
 
-{% block title %}Excluir Livro{% endblock %} #altera o título da página
+{% block title %}Excluir Livro{% endblock %} 
 
 {% block content %} 
 
@@ -11,12 +11,13 @@
 
     <form method="POST"> {% csrf_token %}
 
-        <table> 
-            {{ form.as_table }}
-        </table>
 
-        <button type="submit">Confirmar exclusão</button>
-        <a href="{% url 'listar_livros' %}">Cancelar</a>
+        <button type="submit" class="btn btn-danger">
+            Confirmar exclusão
+        </button>
+        <a href="{% url 'listar_livros' %}" class="btn btn-outline-secondary">
+            Cancelar
+        </a>
     </form>
 
 {% endblock %}

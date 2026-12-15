@@ -1,16 +1,17 @@
 {% extends 'biblioteca/base.html' %}
 
-{% block title %}Editar Livro{% endblock %} #altera o título da página
+{% block title %}Editar Livro{% endblock %} 
 
 {% block content %}
     <h2>Editar Livro</h2>
-       <form method ="POST"> {% csrf_token %}
+       <form method="POST"> {% csrf_token %}
 
          <table> 
             {{ form.as_table }}
         </table>
 
-        <button type="submit">Editar Livro</button>
-
-       </form>
+        <button type="submit" class="btn btn-custom">
+            Editar Livro
+        </button>
+    </form>
 {% endblock %}    
